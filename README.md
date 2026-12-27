@@ -1,72 +1,19 @@
-# DZ Marketing Solutions — React + Vite + Tailwind CSS
+# DZMS website
 
-A single-page company website for DZ Marketing Solutions. The project's existing theme, layout, component architecture, motion, and section order are preserved; content is aligned to the current DZ Marketing Solutions brand.
+React 18, Vite and Tailwind CSS 3. Three pages: home, privacy policy and terms of service.
 
-## Website content
+    npm install
+    npm run dev
+    npm run build      # output in dist/
 
-The site presents:
-- IT application and mobile application development
-- Cloud applications and enterprise resource planning (ERP)
-- IT consulting and technical management
-- Digital marketing, SEO, and search indexing
-- UI/UX design and AI/workflow automation
-- Domain, hosting, website maintenance, and performance improvements
-- Selected project examples: I-SPOT Solutions, Dasya Zuber, and Agrix
+## Before going live
 
-The existing design system uses the warm neutral palette, Milano red accent, Sora/Inter typography, responsive Tailwind layout, scroll reveals, and animated section treatments.
+1. Open `src/data/company.js` and fill in the CIN, GSTIN, registered office, office hours, privacy contact and court city. Empty values are not shown.
+2. Add `legalName` only if it matches your registration certificate.
+3. Have a lawyer review `src/pages/Privacy.jsx` and `src/pages/Terms.jsx`.
+4. Send one test enquiry and confirm it arrives. EmailJS settings are in `src/emailConfig.js`.
+5. If the domain is not dzms.co.in, change it in the three HTML files, `public/robots.txt` and `public/sitemap.xml`.
 
-## Tech stack
+Services, projects, FAQ and other content are in `src/data/`.
 
-- React 18
-- Vite
-- Tailwind CSS 3
-- EmailJS browser SDK for the multi-step project enquiry form
-- Native React hooks and CSS animations for interaction and motion
-
-## Getting started
-
-Install dependencies, then run the development server:
-
-```bash
-npm install
-npm run dev
-```
-
-Vite will print the local URL in your terminal (usually `http://localhost:5173`).
-
-Create a production build with:
-
-```bash
-npm run build
-```
-
-Preview the build with:
-
-```bash
-npm run preview
-```
-
-## Contact form setup
-
-The multi-step project form uses EmailJS. Configure the service ID, template ID, and public key in `src/emailConfig.js` before expecting submissions to send email. Until configured, the form preserves its local demo flow; check the browser console for the setup reminder.
-
-The form collects uploaded filenames as part of the enquiry. It does not upload the actual files to a server.
-
-## Project structure
-
-```text
-index.html
-package.json
-vite.config.js
-tailwind.config.js
-postcss.config.js
-src/
-  App.jsx
-  main.jsx
-  index.css
-  components/
-  data/
-  hooks/
-```
-
-Content is kept in `src/data/` where practical. The existing React/Vite/Tailwind architecture remains in place.
+Add confirmed client projects in `src/data/portfolio.js`. The section stays hidden until then.

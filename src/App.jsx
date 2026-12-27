@@ -1,43 +1,56 @@
-import Preloader from "./components/Preloader.jsx";
-import CursorGlow from "./components/CursorGlow.jsx";
+import { useEffect } from "react";
 import Navbar from "./components/Navbar.jsx";
+import Footer from "./components/Footer.jsx";
 import Hero from "./components/Hero.jsx";
-import TrustStrip from "./components/TrustStrip.jsx";
 import Services from "./components/Services.jsx";
-import Industries from "./components/Industries.jsx";
-import Process from "./components/Process.jsx";
-import TechStack from "./components/TechStack.jsx";
 import Portfolio from "./components/Portfolio.jsx";
-import Compare from "./components/Compare.jsx";
-import Testimonials from "./components/Testimonials.jsx";
+import Process from "./components/Process.jsx";
 import Pricing from "./components/Pricing.jsx";
+import About from "./components/About.jsx";
 import FAQ from "./components/FAQ.jsx";
 import Contact from "./components/Contact.jsx";
-import Footer from "./components/Footer.jsx";
-import Fab from "./components/Fab.jsx";
+import Privacy from "./pages/Privacy.jsx";
+import Terms from "./pages/Terms.jsx";
 
-export default function App() {
+function Home() {
   return (
     <>
-      <Preloader />
-      <CursorGlow />
-      <Navbar />
-      <main>
-        <Hero />
-        <TrustStrip />
-        <Services />
-        <Industries />
-        <Process />
-        <TechStack />
-        <Portfolio />
-        <Compare />
-        <Testimonials />
-        <Pricing />
-        <FAQ />
-        <Contact />
+      <Hero />
+      <Services />
+      <Portfolio />
+      <Process />
+      <Pricing />
+      <About />
+      <FAQ />
+      <Contact />
+    </>
+  );
+}
+
+const PAGES = { privacy: Privacy, terms: Terms };
+
+export default function App({ page }) {
+  const Page = PAGES[page] || Home;
+
+  // Sections do not exist until React renders, so links such as /#pricing need this.
+  useEffect(() => {
+    const target = window.location.hash && document.getElementById(window.location.hash.slice(1));
+    if (target) document.fonts.ready.then(() => target.scrollIntoView({ behavior: "instant" }));
+  }, []);
+
+  return (
+    <>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-white focus:px-4 focus:py-3"
+      >
+        Skip to content
+      </a>
+      <Navbar home={Page === Home} />
+      <main id="main">
+        <Page />
       </main>
-      <Footer />
-      <Fab />
+      <Footer home={Page === Home} />
     </>
   );
 }

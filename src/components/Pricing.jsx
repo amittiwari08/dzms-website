@@ -1,89 +1,33 @@
-import { useReveal } from "../hooks/useReveal.js";
-import Magnetic from "./Magnetic.jsx";
+import { Check } from "lucide-react";
 
 const PLANS = [
-  {
-    name: "Website Launch", value: "₹15,000", note: "starting",
-    desc: "A professional digital presence for a business getting online or refreshing an existing site.",
-    features: ["Responsive website experience", "Clear service and contact information", "SEO-friendly page structure", "Domain and launch guidance"],
-    cta: "Get a Website Quote", featured: false
-  },
-  {
-    name: "Custom Solutions", value: "Custom", note: "project quote", badge: "Tailored to your needs",
-    desc: "A website, mobile app, portal, or business system planned around your workflows and users.",
-    features: ["Custom functionality and integrations", "Application and data architecture", "Deployment planning", "Scope-based delivery milestones"],
-    cta: "Discuss Your Project", featured: true
-  },
-  {
-    name: "Cloud & Business Systems", value: "Custom", note: "project quote",
-    desc: "Cloud applications, ERP, IT consulting, or connected systems for more complex requirements.",
-    features: ["Requirements and solution planning", "Cloud or business-system setup", "Security and reliability considerations", "Maintenance options by agreement"],
-    cta: "Book a Consultation", featured: false
-  }
+  { name: "Website", price: "From ₹15,000", desc: "A new company website, or a replacement for an old one.", features: ["Works on phones and computers", "Services, contact details and enquiry form", "Basic SEO setup", "Help with domain and launch"] },
+  { name: "Custom software", price: "Priced after planning", desc: "A web app, mobile app or portal made for one job.", features: ["Features chosen with you", "Connections to tools you already use", "Delivery in agreed stages", "Access and handover at launch"] },
+  { name: "Systems and support", price: "Priced after planning", desc: "ERP, cloud and regular IT help for your team.", features: ["Review of your current setup", "Installation and data transfer", "Backups and access control", "Ongoing maintenance if needed"] }
 ];
 
-function PlanCard({ plan }) {
-  const [ref, inView] = useReveal();
-  const base = "reveal-up rounded-[28px] border p-9 flex flex-col gap-4 transition-all duration-300 hover:-translate-y-1.5";
-  const theme = plan.featured
-    ? "border-ink bg-ink text-white shadow-[0_30px_60px_-30px_rgba(17,17,17,0.25)] lg:scale-[1.03]"
-    : "border-border hover:shadow-[0_30px_60px_-30px_rgba(17,17,17,0.25)]";
-
-  return (
-    <div ref={ref} className={`${base} ${theme} ${inView ? "in-view" : ""} relative`}>
-      {plan.badge && (
-        <p className="absolute -top-[13px] left-[30px] rounded-full bg-milano px-3.5 py-[5px] text-[11.5px] font-bold text-white">
-          {plan.badge}
-        </p>
-      )}
-      <p className="font-head text-xl font-bold">{plan.name}</p>
-      <p className="font-head text-[30px] font-bold">
-        {plan.value}
-        <span className={`ml-1.5 font-body text-[13px] font-medium ${plan.featured ? "text-white/55" : "text-muted"}`}>
-          {plan.note}
-        </span>
-      </p>
-      <p className={`text-sm leading-relaxed ${plan.featured ? "text-white/65" : "text-muted"}`}>{plan.desc}</p>
-      <ul className="flex flex-1 flex-col gap-[11px]">
-        {plan.features.map((f) => (
-          <li key={f} className="relative pl-5 text-[13.5px]">
-            <span className={`absolute left-0 font-bold ${plan.featured ? "text-chiffon" : "text-milano"}`}>✓</span>
-            {f}
-          </li>
-        ))}
-      </ul>
-      <Magnetic className="w-full">
-        <a
-          href="#contact"
-          className={`w-full rounded-full px-6 py-3.5 text-center text-[15px] font-semibold transition-all ${
-            plan.featured
-              ? "bg-milano text-white hover:bg-milano-hover"
-              : "border-[1.5px] border-milano text-milano hover:bg-milano hover:text-white"
-          }`}
-        >
-          {plan.cta}
-        </a>
-      </Magnetic>
-    </div>
-  );
-}
-
 export default function Pricing() {
-  const [titleRef, titleIn] = useReveal();
   return (
-    <section id="pricing">
-      <div className="mx-auto max-w-[1180px] px-7">
-        <p className="eyebrow reveal-up in-view">Investment</p>
-        <h2 ref={titleRef} className={`section-title reveal-up ${titleIn ? "in-view" : ""}`}>
-          Clear starting prices. Custom scope where needed.
-        </h2>
-        <p className="section-sub reveal-up in-view">
-          Website projects start at ₹15,000. Applications, ERP, cloud, and other custom work are estimated after we understand your requirements.
-        </p>
-
-        <div className="mt-[54px] grid grid-cols-1 items-stretch gap-[22px] lg:grid-cols-3">
-          {PLANS.map((plan) => (
-            <PlanCard key={plan.name} plan={plan} />
+    <section id="pricing" className="band bg-mist">
+      <div className="wrap">
+        <h2 className="h2">Pricing</h2>
+        <p className="lead">The amount of work sets the price. You get an estimate first, and you decide whether to go ahead.</p>
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {PLANS.map((p) => (
+            <div key={p.name} className="flex flex-col border border-rule border-t-4 border-t-navy bg-white p-7 sm:p-8">
+              <h3 className="text-[1.5rem]">{p.name}</h3>
+              <p className="mt-2 font-head text-[1.5rem] font-semibold text-amber">{p.price}</p>
+              <p className="mt-3 text-slate">{p.desc}</p>
+              <ul className="mb-8 mt-5 space-y-2.5 border-t border-rule pt-5 text-[16px]">
+                {p.features.map((f) => (
+                  <li key={f} className="flex gap-3">
+                    <Check aria-hidden="true" className="mt-1 h-5 w-5 flex-none text-navy" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <a href="#contact" className="btn-outline mt-auto">Request an estimate</a>
+            </div>
           ))}
         </div>
       </div>

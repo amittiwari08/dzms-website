@@ -1,115 +1,72 @@
-import { useEffect, useState } from "react";
-import Magnetic from "./Magnetic.jsx";
+import { useState } from "react";
 import Logo from "./Logo.jsx";
+import { PORTFOLIO } from "../data/portfolio.js";
+import { COMPANY } from "../data/company.js";
 
-const MEGA = [
-  { heading: "Build", links: ["IT Application Development Services", "Mobile App Development", "Enterprise Resource Planning", "Global Travel Services"] },
-  { heading: "Grow", links: ["Digital Marketing", "SEO & Search Indexing", "UI/UX Design", "AI Solutions & Automation"] },
-  { heading: "Run", links: ["Cloud Application Services", "IT Consulting", "IT Technical Management", "Domains & Hosting"] }
+const LINKS = [
+  ["Services", "#services"],
+  ...(PORTFOLIO.length ? [["Our work", "#work"]] : []),
+  ["Process", "#process"],
+  ["Pricing", "#pricing"],
+  ["Company", "#company"],
+  ["FAQ", "#faq"]
 ];
 
-export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-
-  useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 40);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+export default function Navbar({ home }) {
+  const [open, setOpen] = useState(false);
+  const to = (hash) => (home ? hash : `/${hash}`);
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-400 border-b ${
-        scrolled
-          ? "py-3 bg-white/75 backdrop-blur-md border-border"
-          : "py-5 border-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-5 px-7">
-        <a href="#home">
-          <Logo />
-        </a>
-
-        <nav className="hidden items-center gap-1.5 lg:flex">
-          <div className="group relative">
-            <button className="rounded-full px-[15px] py-[9px] text-[14.5px] font-medium transition-colors hover:bg-chiffon hover:text-milano-hover">
-              Services
-            </button>
-            <div className="absolute left-1/2 top-[calc(100%+14px)] w-[560px] -translate-x-1/2 translate-y-2 grid grid-cols-3 gap-[22px] rounded-2xl border border-border bg-white p-[26px] opacity-0 invisible pointer-events-none shadow-[0_30px_60px_-20px_rgba(17,17,17,0.18)] transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto">
-              {MEGA.map((col) => (
-                <div key={col.heading}>
-                  <p className="mb-2.5 text-xs uppercase tracking-wider text-muted">{col.heading}</p>
-                  {col.links.map((link) => (
-                    <a
-                      key={link}
-                      href="#services"
-                      className="block py-1.5 text-sm transition-all hover:translate-x-1 hover:text-milano"
-                    >
-                      {link}
-                    </a>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-          {["Industries", "Process", "Work", "Pricing", "FAQ"].map((label) => (
-            <a
-              key={label}
-              href={`#${label.toLowerCase() === "work" ? "portfolio" : label.toLowerCase()}`}
-              className="rounded-full px-[15px] py-[9px] text-[14.5px] font-medium transition-colors hover:bg-chiffon hover:text-milano-hover"
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="hidden lg:block">
-          <Magnetic>
-            <a
-              href="#contact"
-              className="rounded-full bg-milano px-5 py-2.5 text-[13.5px] font-semibold text-white shadow-[0_8px_24px_-8px_rgba(169,14,2,0.55)] transition-all hover:-translate-y-0.5 hover:bg-milano-hover"
-            >
-              Start Your Project
-            </a>
-          </Magnetic>
-        </div>
-
-        <button
-          className="flex w-6 flex-col gap-[5px] lg:hidden"
-          aria-label="Toggle navigation"
-          onClick={() => setMobileOpen((v) => !v)}
-        >
-          <span className="h-0.5 rounded bg-ink" />
-          <span className="h-0.5 rounded bg-ink" />
-          <span className="h-0.5 rounded bg-ink" />
-        </button>
-      </div>
-
-      {mobileOpen && (
-        <div className="flex flex-col gap-1 border-b border-border bg-chiffon px-6 py-4 lg:hidden">
-          {["Services", "Industries", "Process", "Work", "Pricing", "FAQ"].map((label) => (
-            <a
-              key={label}
-              href={`#${label.toLowerCase() === "work" ? "portfolio" : label.toLowerCase()}`}
-              className="py-2 text-[15px] font-medium"
-              onClick={() => setMobileOpen(false)}
-            >
-              {label}
-            </a>
-          ))}
-          <a
-            href="#contact"
-            className="mt-2 rounded-full bg-milano px-5 py-2.5 text-center text-sm font-semibold text-white"
-            onClick={() => setMobileOpen(false)}
-          >
-            Start Your Project
+    <>
+      <div className="on-navy bg-navy text-[14.5px] text-white">
+        <div className="wrap flex flex-wrap justify-between gap-x-6 py-1.5">
+          <a href={COMPANY.phoneHref} className="py-1 hover:underline">
+            {COMPANY.phone}
+          </a>
+          <a href={`mailto:${COMPANY.email}`} className="py-1 hover:underline">
+            {COMPANY.email}
           </a>
         </div>
-      )}
-    </header>
+      </div>
+
+      <header className="sticky top-0 z-50 border-b border-rule bg-white">
+        <div className="wrap flex items-center justify-between gap-4 py-3">
+          <a href={home ? "#main" : "/"} aria-label="DZMS, home">
+            <Logo />
+          </a>
+
+          <nav aria-label="Main" className="hidden items-center gap-6 lg:flex">
+            {LINKS.map(([label, hash]) => (
+              <a key={hash} href={to(hash)} className="py-2 text-base font-medium underline-offset-8 hover:text-amber hover:underline">
+                {label}
+              </a>
+            ))}
+            <a href={to("#contact")} className="btn-primary !min-h-[44px] !px-5 !py-2">
+              Contact us
+            </a>
+          </nav>
+
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen(!open)}
+            className="min-h-[44px] rounded-[3px] border border-navy px-3.5 text-base font-semibold text-navy lg:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+
+        {open && (
+          <nav id="mobile-menu" aria-label="Main" className="wrap border-t border-rule pb-5 lg:hidden">
+            {[...LINKS, ["Contact us", "#contact"]].map(([label, hash]) => (
+              <a key={hash} href={to(hash)} onClick={() => setOpen(false)} className="block border-b border-rule py-3 font-medium">
+                {label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </header>
+    </>
   );
 }

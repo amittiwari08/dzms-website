@@ -23,10 +23,7 @@
  *   4. Go to Account → General to find your PUBLIC_KEY.
  *   5. Paste all three values below.
  *
- * Until you fill these in, the contact wizard's animation and success
- * screen still work exactly as before — it just won't have a real inbox
- * to deliver to, and Contact.jsx will log a console warning instead of
- * throwing.
+ * If sending fails, the form tells the visitor and shows the email address.
  */
 export const EMAILJS_SERVICE_ID = "service_k649r0e";
 export const EMAILJS_TEMPLATE_ID = "template_8mlkcjl";
